@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+
+<!--
+ Asi no crearemos formularios, lo haremos a través de Django Forms.
+ <input type="text" placeholder="Nombre de la tarea">
+ <textarea placeholder="Descripción de la tarea"></textarea>
+ <button>Crear tarea</button>
+-->
+
+<form method="POST" class="container mt-4">
+   {% csrf_token %}
+
+   <div class="card shadow-sm">
+      <div class="card-body">
+         <h4 class="card-title mb-3">Crear proyecto</h4>
+
+         {{ form.as_p }}
+
+         <button type="submit" class="btn btn-success">
+            Guardar
+         </button>
+      </div>
+   </div>
+</form>
+
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+
+<div class="container mt-4">
+    <h1>Proyectos</h1>
+
+    {% for proyecto in proyectos %}
+    <div class="card mb-3">
+        <div class="card-body">
+            <h5 class="card-title">{{ proyecto.nombre }}</h5>
+            <p class="card-text">{{ proyecto.descripcion }}</p>
+        </div>
+    </div>
+    {% empty %} {# --- Manejo del caso cuando no hay proyectos #}
+    <p>No hay proyectos registrados.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}
